@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COMPAS Problem Statement</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4efe7;
+      --surface: #fffdf8;
+      --text: #1f1a17;
+      --muted: #6b6259;
+      --accent: #a5462d;
+      --border: #e3d6c7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top right, #f7d7b8 0, transparent 28%),
+        linear-gradient(180deg, #f7f0e8 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 48px auto;
+      padding: 40px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 18px 50px rgba(76, 50, 31, 0.08);
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.25;
+      margin-top: 1.5em;
+      margin-bottom: 0.6em;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.35rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+    }
+
+    p,
+    li {
+      font-size: 1rem;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.4rem;
+    }
+
+    blockquote {
+      margin: 1.2rem 0;
+      padding: 0.9rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: #fbf4ec;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f6ede3;
+      padding: 0.12rem 0.35rem;
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    th,
+    td {
+      padding: 0.8rem;
+      text-align: left;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f5e7d7;
+    }
+
+    @media (max-width: 640px) {
+      main {
+        margin: 20px 12px;
+        padding: 24px 18px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>COMPAS Recidivism Dataset</h1>
+    <h2>1. Problem Statement</h2>
+
+    <h3>1.1 Background and Business Context</h3>
+    <p>
+      Across the United States, courts, parole boards, and prosecutors rely on algorithmic
+      risk-assessment tools to decide whether defendants should be detained pre-trial,
+      granted parole, or given lighter sentences. One of the most widely deployed tools is
+      COMPAS (Correctional Offender Management Profiling for Alternative Sanctions), built
+      by Equivant (formerly Northpointe). COMPAS produces a <em>recidivism risk score</em>
+      from 1 (low risk) to 10 (high risk), estimating the likelihood that an offender will
+      reoffend within two years.
+    </p>
+    <p>
+      In 2016, the investigative outlet <strong>ProPublica</strong> published a landmark
+      study of COMPAS scores from Broward County, Florida. Their finding:
+    </p>
+    <blockquote>* — Angwin et al. (2016)</blockquote>
+
+    <h3>1.2 Why This Problem Matters</h3>
+    <p>
+      Unlike recommendation-system bias (where the harm is limited to suboptimal
+      suggestions), bias in criminal risk assessment has direct, irreversible consequences
+      for individuals:
+    </p>
+    <ul>
+      <li><strong>Liberty at stake:</strong> A false-positive prediction (incorrectly classifying a low-risk person as high-risk) can result in denial of bail, longer pre-trial detention, or a harsher sentence - even before conviction.</li>
+      <li><strong>Compounding historical injustice:</strong> The model is trained on arrest records produced by policing systems that have historically over-surveilled Black neighbourhoods. The model therefore learns to reproduce those patrol patterns as if they were objective facts about criminality.</li>
+      <li><strong>Obscured accountability:</strong> An algorithmic score appears scientific and impartial, making it harder for defendants to understand - let alone challenge - the basis of their risk classification.</li>
+      <li><strong>Due process violation:</strong> In <em>State v. Loomis</em> (2016), the Wisconsin Supreme Court allowed COMPAS use in sentencing despite acknowledging that defendants cannot inspect the proprietary algorithm.</li>
+    </ul>
+
+    <h3>1.3 How a Fair Model Benefits Society</h3>
+    <p>Building a fairness-audited recidivism classifier demonstrates:</p>
+    <ol>
+      <li>That racial disparity in model outputs <strong>can be measured</strong> using rigorous statistical tools.</li>
+      <li>That post-processing fairness constraints <strong>can substantially reduce</strong> that disparity with only modest accuracy costs.</li>
+      <li>That responsible AI deployment in high-stakes domains requires <strong>ongoing auditing</strong>, not a one-time model release.</li>
+    </ol>
+
+    <h3>1.4 Data Collection</h3>
+    <p>
+      ProPublica obtained COMPAS scores and criminal records for <strong>7,214 defendants</strong>
+      arrested in Broward County, FL (2013-2014) through a public records request.
+      Features include:
+    </p>
+    <ul>
+      <li>Demographic: age, sex, race</li>
+      <li>Criminal history: prior convictions, juvenile felony/misdemeanour counts, charge degree</li>
+      <li>Label: two_year_recid - whether the defendant was re-arrested within two years</li>
+    </ul>
+    <p>
+      <strong>Dataset URL:</strong>
+      <code>https://raw.githubusercontent.com/propublica/compas-analysis/master/compas-scores-two-years.csv</code>
+    </p>
+
+    <h3>1.5 ML Formulation</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Element</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Task type</td>
+          <td>Binary classification</td>
+        </tr>
+        <tr>
+          <td>Target variable</td>
+          <td><code>two_year_recid</code> (0 = no, 1 = yes)</td>
+        </tr>
+        <tr>
+          <td>Sensitive attribute</td>
+          <td><code>race</code> (African-American vs Caucasian)</td>
+        </tr>
+        <tr>
+          <td>Fairness criterion</td>
+          <td>Equalised Odds (equalise TPR and FPR across groups)</td>
+        </tr>
+        <tr>
+          <td>Models</td>
+          <td>Logistic Regression, Decision Tree, Random Forest</td>
+        </tr>
+        <tr>
+          <td>Mitigation strategy</td>
+          <td>Post-processing - ThresholdOptimizer</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
