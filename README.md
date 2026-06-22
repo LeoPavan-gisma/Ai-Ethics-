@@ -1,4 +1,4 @@
-Racial and Gender Bias in Algorithmic Decision-Making: A Multi-Dataset Fairness Audit
+# Racial and Gender Bias in Algorithmic Decision-Making: A Multi-Dataset Fairness Audit
 
 This repository contains an ethics-focused machine learning assignment for M515, analyzing fairness and bias in two high-stakes domains:
 
@@ -7,14 +7,14 @@ This repository contains an ethics-focused machine learning assignment for M515,
 
 The project trains baseline classifiers and applies fairness mitigation using Fairlearn's `ThresholdOptimizer` under Equalized Odds constraints.
 
- Author
+## Author
 
 - Name: Leo Pavan Kumar Thirumala Reddy
 - GH Number: GH1041199
 - Module: M515 Ethical Issues for AI
 - Institution: Gisma University of Applied Sciences
 
- Repository Structure
+## Repository Structure
 
 - `M515_Assignment_COMPAS_Enhanced.ipynb`: Main notebook with full analysis, modeling, fairness metrics, and visualizations.
 - `M515_Assignment_COMPAS_Enhanced_Full.html`: Exported HTML version of the notebook.
@@ -23,7 +23,7 @@ The project trains baseline classifiers and applies fairness mitigation using Fa
 - `datasets/german-credit.csv`: German Credit dataset in CSV format with headers.
 - `requirements.txt`: Python dependencies.
 
- Setup
+## Setup
 
 1. Create and activate a virtual environment.
 2. Install dependencies:
@@ -44,13 +44,13 @@ If needed, launch Jupyter:
 jupyter notebook
 ```
 
- Key Methods Used
+## Key Methods Used
 
 - Models: Logistic Regression, Decision Tree, Random Forest
 - Fairness metrics: Demographic Parity Difference (DPD), Equalized Odds Difference (EOD)
 - Mitigation: Fairlearn `ThresholdOptimizer` (post-processing)
 
- Notes
+## Notes
 
 - The notebook includes cross-dataset comparison and visual fairness-accuracy trade-off analysis.
 - Generated result files may include:
